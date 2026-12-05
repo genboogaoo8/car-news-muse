@@ -160,6 +160,10 @@
       .cal-row .pr{ font-family:"Archivo",sans-serif; font-weight:700; font-size:.9rem; white-space:nowrap; }
       .cal-row.next{ background:var(--bg-soft); border-radius:8px; padding-left:12px; padding-right:12px; }
       .badge-next{ background:var(--gold); color:#fff; font-size:.68rem; font-weight:900; padding:2px 8px; border-radius:3px; margin-left:8px; vertical-align:2px; }
+      .cal-row.link{ cursor:pointer; }
+      .cal-row.link:hover .what b{ color:var(--accent); }
+      .cal-row.link:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+      .cal-row .go{ color:var(--accent); font-weight:700; font-size:.8rem; margin-left:8px; white-space:nowrap; }
 
       /* ---------- reader overlay ---------- */
       .reader{
@@ -298,8 +302,15 @@
     </div>
 
     <main class="wrap">
-      <!-- hero -->
-      <div class="hero" id="hero"></div>
+      <!-- release calendar -->
+      <section id="calendar" style="padding-top:26px;">
+        <div class="sec-head">
+          <span class="en">Release Calendar</span>
+          <h2>発売日カレンダー</h2>
+          <p>メーカー発表分を日付順に掲載／記事がある車種は行をタップで記事へ</p>
+        </div>
+        <div class="cal-list" id="cal"></div>
+      </section>
 
       <!-- latest -->
       <section id="latest">
@@ -310,16 +321,6 @@
         </div>
         <div class="grid" id="grid"></div>
         <p class="empty" id="empty">条件に合う記事がありません。検索ワードやカテゴリーを変えてみてください。</p>
-      </section>
-
-      <!-- calendar -->
-      <section id="calendar">
-        <div class="sec-head">
-          <span class="en">Calendar</span>
-          <h2>発売カレンダー</h2>
-          <p>2026年11月〜12月・メーカー発表分</p>
-        </div>
-        <div class="cal-list" id="cal"></div>
       </section>
 
     </main>
@@ -630,20 +631,28 @@
       ];
 
       var CALENDAR = [
-        { d:"11/2", w:"月", what:"トヨタ RAV4", note:"一部改良", price:"—" },
-        { d:"11/2", w:"月", what:"トヨタ クラウン（エステート）", note:"一部改良", price:"—" },
-        { d:"11/3", w:"火", what:"レクサス LBX", note:"一部改良", price:"445万円〜593万円" },
-        { d:"11/5", w:"木", what:"日産 セレナ", note:"一部仕様変更／特別仕様車「Black Edition」", price:"278万9,600円〜479万7,100円" },
-        { d:"11/12", w:"木", what:"レクサス RZ", note:"一部改良", price:"815万円〜975万円" },
-        { d:"11/16", w:"月", what:"スズキ e SKY", note:"新型（軽乗用EV）", price:"212万円〜279万円" },
-        { d:"11/16", w:"月", what:"トヨタ ライズ", note:"一部改良／特別仕様車 Z“POWERFUL”", price:"189万7,500円〜261万5,800円" },
-        { d:"11/19", w:"木", what:"日産 ルークス", note:"一部仕様向上／「Xターボ」「ROCK CREEK」追加", price:"167万2,000円〜259万9,300円" },
-        { d:"11/19", w:"木", what:"三菱 デリカD:5", note:"特別仕様車「CHAMONIX」", price:"501万500円" },
-        { d:"11/20", w:"金", what:"ホンダ フリード", note:"一部改良／特別仕様車「BLACK STYLE」", price:"267万3,000円〜384万8,900円" },
-        { d:"12/7", w:"月", what:"レクサス NX", note:"新型モデル", price:"700万円〜860万円", next:true },
-        { d:"12/17", w:"木", what:"三菱 パジェロ", note:"新型", price:"619万3,000円〜795万800円" },
-        { d:"12/18", w:"金", what:"ホンダ Acura INTEGRA Type S", note:"250台限定で導入", price:"899万8,000円" },
-        { d:"12/23", w:"水", what:"トヨタ カムリ", note:"新型（米国ケンタッキー工場製）", price:"—" }
+        { d:"2025/9/5", w:"金", what:"ホンダ プレリュード", note:"発売／24年ぶりに復活", price:"617万9,800円", id:"prelude" },
+        { d:"2025/12/17", w:"水", what:"トヨタ RAV4（HEV）", note:"発売／6代目フルモデルチェンジ", price:"450万円〜490万円", id:"rav4" },
+        { d:"2026/3/9", w:"月", what:"トヨタ RAV4（PHEV）", note:"発売／EV走行約150km", price:"600万円〜630万円", id:"rav4" },
+        { d:"2026/5/14", w:"木", what:"トヨタ ランドクルーザー“FJ”", note:"発売／シリーズ最小の本格オフローダー", price:"450万100円〜", id:"fj" },
+        { d:"2026/5/28", w:"木", what:"トヨタ ハイラックス", note:"発売／9年ぶりの全面刷新", price:"498万800円〜550万円", id:"hilux" },
+        { d:"2026/6/18", w:"木", what:"日産 キックス", note:"発売／e-POWERでフルモデルチェンジ", price:"299万9,700円〜424万8,200円", id:"kicks" },
+        { d:"2026/7/16", w:"木", what:"日産 エルグランド", note:"発売／約16年ぶりのフルモデルチェンジ", price:"689万7,000円〜", id:"elgrand" },
+        { d:"2026/11/2", w:"月", what:"トヨタ RAV4", note:"一部改良", price:"—", id:"rav4" },
+        { d:"2026/11/2", w:"月", what:"トヨタ クラウン（エステート）", note:"一部改良", price:"—" },
+        { d:"2026/11/3", w:"火", what:"レクサス LBX", note:"一部改良", price:"445万円〜593万円" },
+        { d:"2026/11/5", w:"木", what:"日産 セレナ", note:"一部仕様変更／特別仕様車「Black Edition」", price:"278万9,600円〜479万7,100円" },
+        { d:"2026/11/12", w:"木", what:"レクサス RZ", note:"一部改良", price:"815万円〜975万円" },
+        { d:"2026/11/16", w:"月", what:"スズキ e SKY", note:"発売／新型（軽乗用EV）", price:"212万円〜279万円", id:"esky" },
+        { d:"2026/11/16", w:"月", what:"トヨタ ライズ", note:"一部改良／特別仕様車 Z“POWERFUL”", price:"189万7,500円〜261万5,800円" },
+        { d:"2026/11/19", w:"木", what:"日産 ルークス", note:"一部仕様向上／「Xターボ」「ROCK CREEK」追加", price:"167万2,000円〜259万9,300円" },
+        { d:"2026/11/19", w:"木", what:"三菱 デリカD:5", note:"特別仕様車「CHAMONIX」", price:"501万500円" },
+        { d:"2026/11/20", w:"金", what:"ホンダ フリード", note:"発売／一部改良・特別仕様車「BLACK STYLE」", price:"267万3,000円〜384万8,900円", id:"freed" },
+        { d:"2026/12/2", w:"水", what:"メルセデス・ベンツ electric GLB", note:"予約注文受付開始／7人乗りEV・航続680km", price:"899万円", id:"glb" },
+        { d:"2026/12/7", w:"月", what:"レクサス 新型NX", note:"発売日（新型モデル）", price:"700万円〜860万円", next:true },
+        { d:"2026/12/17", w:"木", what:"三菱 新型パジェロ", note:"発売日（新型）", price:"619万3,000円〜795万800円" },
+        { d:"2026/12/18", w:"金", what:"アキュラ インテグラ タイプS", note:"発売日（250台限定で導入）", price:"899万8,000円" },
+        { d:"2026/12/23", w:"水", what:"トヨタ 新型カムリ", note:"発売日（新型・米国ケンタッキー工場製）", price:"—" }
       ];
 
       var CATS = [
@@ -658,7 +667,6 @@
       /* ============ rendering ============ */
       var state = { cat:"all", q:"" };
       var grid = document.getElementById("grid");
-      var heroEl = document.getElementById("hero");
       var countEl = document.getElementById("count");
       var emptyEl = document.getElementById("empty");
 
@@ -689,34 +697,18 @@
         countEl.textContent = "全"+list.length+"本";
         bindOpeners(grid);
       }
-      function renderHero(){
-        var f = byId("rav4");
-        var sides = [byId("fj"), byId("prelude"), byId("esky")];
-        var sideHTML = sides.map(function(a){
-          return '<div class="side-card" data-open="'+a.id+'" tabindex="0" role="button" aria-label="'+a.maker+' '+a.model+'の記事を開く">'
-            + '<div class="ph"><img src="'+a.img+'" alt="'+a.alt+'" loading="lazy" /></div>'
-            + '<div><span class="tag">'+a.kind+'</span><h3>'+a.title+'</h3><p>'+a.dateLabel+'｜'+a.priceLabel+'</p></div></div>';
-        }).join("");
-        heroEl.innerHTML =
-          '<div class="hero-grid">'
-          + '<article class="feature" data-open="'+f.id+'" tabindex="0" role="button" aria-label="'+f.maker+' '+f.model+'の記事を開く">'
-          +   '<div class="ph"><img src="'+f.img+'" alt="'+f.alt+'" /></div>'
-          +   metaHTML(f)
-          +   '<h2>'+f.title+'</h2>'
-          +   '<p>'+f.lead+'</p>'
-          +   '<p class="meta" style="margin-top:12px;"><span>価格</span><span class="price-big"><span class="yen">¥</span>'+f.priceLabel+'</span><span>｜</span><span>'+f.power+'</span></p>'
-          + '</article>'
-          + '<div class="side-stack">'+sideHTML+'</div>'
-          + '</div>';
-        bindOpeners(heroEl);
-      }
       function renderCalendar(){
-        document.getElementById("cal").innerHTML = CALENDAR.map(function(c){
-          return '<div class="cal-row'+(c.next?" next":"")+'">'
-            + '<div class="d">2026/'+c.d+'<small>'+c.w+'曜日</small></div>'
-            + '<div class="what"><b>'+c.what+'</b>'+(c.next?'<span class="badge-next">次に発売</span>':"")+'<span>'+c.note+'</span></div>'
+        var calEl = document.getElementById("cal");
+        calEl.innerHTML = CALENDAR.map(function(c){
+          var linked = !!c.id;
+          return '<div class="cal-row'+(c.next?" next":"")+(linked?" link":"")+'"'
+            + (linked ? ' data-open="'+c.id+'" tabindex="0" role="button" aria-label="'+c.what+'の記事を開く"' : '')
+            + '>'
+            + '<div class="d">'+c.d+'<small>'+c.w+'曜日</small></div>'
+            + '<div class="what"><b>'+c.what+'</b>'+(c.next?'<span class="badge-next">次に発売</span>':"")+'<span>'+c.note+'</span>'+(linked?'<span class="go">記事を読む →</span>':"")+'</div>'
             + '<div class="pr">'+c.price+'</div></div>';
         }).join("");
+        bindOpeners(calEl);
       }
 
       function byId(id){ for(var i=0;i<ARTICLES.length;i++) if(ARTICLES[i].id===id) return ARTICLES[i]; return ARTICLES[0]; }
@@ -794,7 +786,6 @@
         render();
       });
 
-      renderHero();
       render();
       renderCalendar();
     </script>
