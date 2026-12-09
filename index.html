@@ -542,6 +542,26 @@
         { id:"calendar", label:"発売日カレンダー" }
       ];
 
+      var CALENDAR = [
+        { d:"11/2", w:"月", what:"トヨタ RAV4", note:"一部改良", price:"—", id:"rav4" },
+        { d:"11/2", w:"月", what:"トヨタ クラウン（エステート）", note:"一部改良", price:"—" },
+        { d:"11/3", w:"火", what:"レクサス LBX", note:"一部改良", price:"445万円〜593万円" },
+        { d:"11/5", w:"木", what:"日産 セレナ", note:"一部仕様変更／特別仕様車「Black Edition」", price:"278万9,600円〜479万7,100円" },
+        { d:"11/12", w:"木", what:"レクサス RZ", note:"一部改良", price:"815万円〜975万円" },
+        { d:"11/16", w:"月", what:"スズキ e SKY", note:"新型（軽乗用EV）", price:"212万円〜279万円", id:"esky" },
+        { d:"11/16", w:"月", what:"トヨタ ライズ", note:"一部改良／特別仕様車 Z“POWERFUL”", price:"189万7,500円〜261万5,800円" },
+        { d:"11/19", w:"木", what:"日産 ルークス", note:"一部仕様向上／「Xターボ」「ROCK CREEK」追加", price:"167万2,000円〜259万9,300円" },
+        { d:"11/19", w:"木", what:"三菱 デリカD:5", note:"特別仕様車「CHAMONIX」", price:"501万500円" },
+        { d:"11/20", w:"金", what:"ホンダ フリード", note:"一部改良／特別仕様車「BLACK STYLE」", price:"267万3,000円〜384万8,900円", id:"freed" },
+        { d:"12/1", w:"火", what:"ホンダ アヴァンシア", note:"タイで発売（日本は2027年春予定）", price:"1,889,000バーツ（タイ）", id:"avancier" },
+        { d:"12/2", w:"水", what:"メルセデス・ベンツ electric GLB", note:"予約注文受付開始", price:"899万円", id:"glb" },
+        { d:"12/3", w:"木", what:"三菱 デリカミニ", note:"一部改良・発売", price:"200万9,700円〜295万2,400円", id:"delicamini" },
+        { d:"12/7", w:"月", what:"レクサス NX", note:"新型モデル", price:"700万円〜860万円", next:true, id:"nx" },
+        { d:"12/17", w:"木", what:"三菱 パジェロ", note:"新型", price:"619万3,000円〜795万800円" },
+        { d:"12/18", w:"金", what:"ホンダ Acura INTEGRA Type S", note:"250台限定で導入", price:"899万8,000円" },
+        { d:"12/23", w:"水", what:"トヨタ カムリ", note:"新型（米国ケンタッキー工場製）", price:"—" }
+      ];
+
       /* ============ rendering ============ */
       var state = { cat:"all", q:"" };
       var grid = document.getElementById("grid");
