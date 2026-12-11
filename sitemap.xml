@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://car-news-muse.vercel.app/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://car-news-muse.vercel.app/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://car-news-muse.vercel.app/articles/nx.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://car-news-muse.vercel.app/articles/elgrand.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://car-news-muse.vercel.app/articles/delicamini.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -30,5 +30,9 @@
   <url>
     <loc>https://car-news-muse.vercel.app/articles/rocky.html</loc>
     <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://car-news-muse.vercel.app/articles/velar.html</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>
