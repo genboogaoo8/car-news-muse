@@ -614,8 +614,8 @@
         bindOpeners(grid);
       }
       function renderHero(){
-        var f = byId("rav4");
-        var sides = [byId("fj"), byId("prelude"), byId("esky")];
+        var f = ARTICLES[0];
+        var sides = [ARTICLES[1], ARTICLES[2], ARTICLES[3]];
         var sideHTML = sides.map(function(a){
           return '<div class="side-card" data-open="'+a.id+'" tabindex="0" role="button" aria-label="'+a.maker+' '+a.model+'の記事を開く">'
             + '<div class="ph"><img src="'+a.img+'" alt="'+a.alt+'" loading="lazy" /></div>'
