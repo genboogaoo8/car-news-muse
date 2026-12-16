@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://car-pulse.jp/",
+      "permanent": true,
+      "has": [{ "type": "host", "value": "car-news-muse.vercel.app" }]
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://car-pulse.jp/:path*",
+      "permanent": true,
+      "has": [{ "type": "host", "value": "car-news-muse.vercel.app" }]
+    }
+  ]
+}
