@@ -578,7 +578,7 @@
         { d:"12/1", w:"火", what:"ホンダ アヴァンシア", note:"タイで発売（日本は2027年春予定）", price:"1,889,000バーツ（タイ）", id:"avancier" },
         { d:"12/2", w:"水", what:"メルセデス・ベンツ electric GLB", note:"予約注文受付開始", price:"899万円", id:"glb" },
         { d:"12/3", w:"木", what:"三菱 デリカミニ", note:"一部改良・発売", price:"200万9,700円〜295万2,400円", id:"delicamini" },
-        { d:"12/7", w:"月", what:"レクサス NX", note:"新型モデル", price:"700万円〜860万円", next:true, id:"nx" },
+        { d:"12/7", w:"月", what:"レクサス NX", note:"新型モデル", price:"700万円〜860万円", id:"nx" },
         { d:"12/11", w:"金", what:"ランドローバー レンジローバー ビスポーク SV パティーナ エディション", note:"受注開始（日本限定2台）", price:"3,800万円", id:"patina" },
         { d:"12/17", w:"木", what:"三菱 パジェロ", note:"新型", price:"619万3,000円〜795万800円" },
         { d:"12/18", w:"金", what:"ホンダ Acura INTEGRA Type S", note:"250台限定で導入", price:"899万8,000円" },
@@ -642,11 +642,21 @@
       }
       function renderCalendar(){
         var calEl = document.getElementById("cal");
-        calEl.innerHTML = CALENDAR.map(function(c){
+        /* 「次に発売」: 今日（ローカル日付、時刻なし）以降で最も日付が近いエントリを自動判定。全件過去ならバッジなし */
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var nextIdx = -1, nextTime = 0;
+        CALENDAR.forEach(function(c, i){
+          var md = c.d.split("/");
+          var t = new Date(2026, parseInt(md[0], 10) - 1, parseInt(md[1], 10)).getTime();
+          if(t >= today.getTime() && (nextIdx === -1 || t < nextTime)){ nextIdx = i; nextTime = t; }
+        });
+        calEl.innerHTML = CALENDAR.map(function(c, i){
+          var isNext = (i === nextIdx);
           var linkAttrs = c.id ? ' data-open="'+c.id+'" tabindex="0" role="button" aria-label="'+c.what+'の記事を開く"' : "";
-          return '<div class="cal-row'+(c.next?" next":"")+(c.id?" link":"")+'"'+linkAttrs+'>'
+          return '<div class="cal-row'+(isNext?" next":"")+(c.id?" link":"")+'"'+linkAttrs+'>'
             + '<div class="d">2026/'+c.d+'<small>'+c.w+'曜日</small></div>'
-            + '<div class="what"><b>'+c.what+'</b>'+(c.next?'<span class="badge-next">次に発売</span>':"")+'<span>'+c.note+'</span>'+(c.id?'<span class="cal-go">記事を読む →</span>':"")+'</div>'
+            + '<div class="what"><b>'+c.what+'</b>'+(isNext?'<span class="badge-next">次に発売</span>':"")+'<span>'+c.note+'</span>'+(c.id?'<span class="cal-go">記事を読む →</span>':"")+'</div>'
             + '<div class="pr">'+c.price+'</div></div>';
         }).join("");
         bindOpeners(calEl);
